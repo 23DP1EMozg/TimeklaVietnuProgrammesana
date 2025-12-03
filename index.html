@@ -7,6 +7,9 @@
     <script src="src/js/script.js" defer></script>
 </head>
 <body>
+    <div id="popup">
+        Nosūtīts
+    </div>
     <header>
         <div>
             <h1>Nosaukums</h1>
@@ -36,43 +39,42 @@
         <aside>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur dolore iure culpa dolorem harum voluptate nulla maxime animi sint cumque facilis eius repellat quia hic reiciendis, inventore accusantium quis doloribus. Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit, nemo earum repellat commodi recusandae reiciendis iusto, neque sapiente ducimus nobis libero, culpa non ad autem expedita iste? Eius, ab deleniti?</aside>
     </main>
     <section id="cards-section">
+        <div id="searchContainer">
+            <label for="search">Meklē: </label>
+            <input id="search" placeholder="Ko vēlies redzēt?"/>
+            <button id="sort" class="sort-1" sort="-">A-Z</button>
+        </div>
         <div id="container">
-            <div class="card">
-                <div class="card-top">
-                    <span>Portatīvais Dators</span>
+        </div>
+    </section>
+    <section id="form-section">
+        <div class="form-container">
+            <h2 class="form-title">Sazinies ar mums!</h2>
+            <p class="form-subtitle">Sūti mums ziņu un mēs atbildēsim pēc iespējas ātrāk</p>
+            
+            <form id="email-form">
+                <div class="form-group">
+                    <label for="name" class="form-label">Tavs vārds</label>
+                    <input id="name" class="form-input" placeholder="Ievadi savu vārdu">
                 </div>
-                <div class="card-image" style="background-image: url(src/assets/laptop.png);"></div>
-                <div class="card-desc">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Assumenda, iusto sed officia, enim, voluptatem alias commodi a ab excepturi architecto culpa odit exercitationem voluptates adipisci? Adipisci id dolor incidunt repellendus!
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Tavs ēpasts</label>
+                    <input id="email" class="form-input" placeholder="Ievadi savu ēpastu">
                 </div>
-                <div class="card-bottom">
-                    <button>Skatīt</button>
+                
+                <div class="form-group">
+                    <label for="subject" class="form-label">Tēma</label>
+                    <input id="subject" class="form-input" placeholder="Par ko iet runa?">
                 </div>
-            </div>
-            <div class="card">
-                <div class="card-top">
-                    <span>Datorpele</span>
+                
+                <div class="form-group">
+                    <label for="message" class="form-label">Ziņa</label>
+                    <textarea id="message" class="form-textarea" placeholder="Raksti savu ziņu šeit..." ></textarea>
                 </div>
-                <div class="card-image" style="background-image: url(src/assets/mouse.png);"></div>
-                <div class="card-desc">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Assumenda, iusto sed officia, enim, voluptatem alias commodi a ab excepturi architecto culpa odit exercitationem voluptates adipisci? Adipisci id dolor incidunt repellendus!
-                </div>
-                <div class="card-bottom">
-                    <button>Skatīt</button>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-top">
-                    <span>Tastatūra</span>
-                </div>
-                <div class="card-image" style="background-image: url(src/assets/keyboard.png);"></div>
-                <div class="card-desc">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Assumenda, iusto sed officia, enim, voluptatem alias commodi a ab excepturi architecto culpa odit exercitationem voluptates adipisci? Adipisci id dolor incidunt repellendus!
-                </div>
-                <div class="card-bottom">
-                    <button>Skatīt</button>
-                </div>
-            </div>
+                <button type="submit" class="form-button">Sūtīt ziņu</button>
+                
+            </form>
         </div>
     </section>
     <footer>
