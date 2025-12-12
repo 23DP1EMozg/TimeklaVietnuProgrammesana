@@ -45,12 +45,13 @@ header div{
 header nav{
     display: flex;
     width: 50%;
-    justify-content: space-evenly;
+    justify-content: space-around;
     font-size: 26px;
     color: var(--white);
     font-weight: bold;
     align-items: center;
     position: relative;
+    gap: 40px;
 }
 
 header nav span{
@@ -128,6 +129,11 @@ main{
     display: grid;
     place-items: center;
     width: 50%;
+}
+
+#main-right img{
+    max-width: 100%;
+    height: auto;
 }
 
 aside{
@@ -352,7 +358,7 @@ footer{
         border-radius: 5px;
         font-size: 18px;
         font-weight: bold;
-        cursor: pointer;
+    cursor: pointer;
         transition: all 0.3s ease;
     }
 
@@ -381,100 +387,235 @@ footer{
         }
     }
 
+/* Burger Menu Styles */
+.burger-menu {
+    display: none;
+    cursor: pointer;
+    width: 35px;
+    height: 30px;
+    position: relative;
+    z-index: 100;
+}
+
+.burger-menu span {
+    display: block;
+    width: 100%;
+    height: 4px;
+    background-color: var(--white);
+    border-radius: 2px;
+    position: absolute;
+    transition: none;
+}
+
+.burger-menu span:nth-child(1) {
+    top: 0;
+}
+
+.burger-menu span:nth-child(2) {
+    top: 13px;
+}
+
+.burger-menu span:nth-child(3) {
+    top: 26px;
+}
+
+.burger-menu.active span:nth-child(1) {
+    transform: rotate(45deg);
+    top: 13px;
+}
+
+.burger-menu.active span:nth-child(2) {
+    display: none;
+}
+
+.burger-menu.active span:nth-child(3) {
+    transform: rotate(-45deg);
+    top: 13px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 40px;
+}
+
 @media (max-width: 1200px) {
-header nav {
-    width: 60%;
-    font-size: 22px;
+    header nav {
+        width: 60%;
+        font-size: 22px;
+        gap: 30px;
+    }
+    
+    .nav-links {
+        gap: 30px;
+    }
+
+    #container {
+        flex-wrap: wrap;
+        gap: 30px;
+    }
+
+    .card {
+        width: 45%;
+        height: 650px;
+    }
+
+    main {
+        flex-direction: column;
+        padding: 20px;
+        height: auto;
+    }
+
+    #main-left, #main-right {
+        width: 100%;
+    }
+
+    #main-right {
+        order: -1;
+        margin-bottom: 20px;
+    }
+
+    #main-right img {
+        width: 300px;
+        height: 300px;
+    }
+
+    aside {
+        width: 100%;
+        float: none;
+        padding-left: 0;
+        margin-top: 20px;
+        font-size: 18px;
+    }
+
+
 }
 
-#container {
-    flex-wrap: wrap;
-    gap: 30px;
-}
-
-.card {
-    width: 45%;
-    height: 650px;
-}
-
-main {
-    flex-direction: column;
-    padding: 20px;
-    height: auto;
-}
-
-#main-left, #main-right {
-    width: 100%;
-}
-
-#main-right {
-    order: -1;
-    margin-bottom: 20px;
-}
-
-#main-right img {
-    width: 300px;
-    height: 300px;
-}
-
-aside {
-    width: 100%;
-    float: none;
-    padding-left: 0;
-    margin-top: 20px;
-    font-size: 18px;
-}
-
-
+@media (max-width: 900px) {
+    .burger-menu {
+        display: block;
+    }
+    
+    .nav-links {
+        display: none;
+        position: fixed;
+        top: 130px;
+        left: 0;
+        width: 100%;
+        background-color: var(--red);
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+        z-index: 99;
+        gap: 0;
+    }
+    
+    .nav-links.active {
+        display: flex;
+    }
+    
+    .nav-links span {
+        margin: 10px 0;
+        font-size: 20px;
+        width: 100%;
+        text-align: center;
+        padding: 15px 0;
+    }
+    
+    .nav-links span:hover {
+        background-color: var(--yellow);
+        color: var(--red);
+    }
+    
+    .dropdown {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .dropdown-content {
+        position: static;
+        display: none;
+        width: 100%;
+        box-shadow: none;
+        background-color: rgba(0,0,0,0.1);
+        margin-top: 0;
+    }
+    
+    .dropdown.active .dropdown-content {
+        display: block;
+    }
+    
+    .dropdown-content span {
+        font-size: 18px;
+        padding: 12px 0;
+    }
+    
+    .dropdown-content span:hover {
+        background-color: var(--yellow);
+        color: var(--red);
+    }
+    
+    header nav {
+        justify-content: flex-end;
+        gap: 20px;
+    }
+    
+    #modeButton {
+        margin-left: 20px;
+        position: relative;
+        z-index: 101;
+    }
 }
 
 @media (max-width: 768px) {
-header {
-    height: 120px;
-    padding-left: 5%;
-    padding-right: 5%;
-    flex-direction: column;
-    justify-content: center;
-}
+    header {
+        height: 120px;
+        padding-left: 5%;
+        padding-right: 5%;
+        flex-direction: row;
+        justify-content: space-between;
+    }
 
-header nav {
-    width: 100%;
-    font-size: 18px;
-    margin-top: 10px;
-}
+    header nav {
+        width: auto;
+        font-size: 18px;
+        margin-top: 0;
+    }
 
+    .nav-links {
+        top: 120px;
+    }
 
+    #container {
+        flex-direction: column;
+        align-items: center;
+    }
 
-#container {
-    flex-direction: column;
-    align-items: center;
-}
+    .card {
+        width: 90%;
+        height: 600px;
+        margin-bottom: 20px;
+    }
 
-.card {
-    width: 90%;
-    height: 600px;
-    margin-bottom: 20px;
-}
+    .card-desc {
+        font-size: 20px;
+    }
 
-.card-desc {
-    font-size: 20px;
-}
+    footer {
+        flex-direction: column;
+        height: auto;
+        padding: 15px 0;
+    }
 
-footer {
-    flex-direction: column;
-    height: auto;
-    padding: 15px 0;
-}
+    #footer-left, #footer-right {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 0;
+    }
 
-#footer-left, #footer-right {
-    width: 100%;
-    justify-content: center;
-    padding: 10px 0;
-}
-
-#footer-right {
-    padding-left: 0;
-}
+    #footer-right {
+        padding-left: 0;
+    }
 }
 
 @media(max-width: 580px){
@@ -485,83 +626,116 @@ footer {
 }
 
 @media (max-width: 480px) {
-header nav {
-    font-size: 16px;
-    flex-wrap: wrap;
-}
+    .nav-links {
+        top: 120px;
+    }
+    
+    .nav-links span {
+        font-size: 18px;
+        padding: 12px 0;
+    }
+    
+    .dropdown-content span {
+        font-size: 16px;
+        padding: 10px 0;
+    }
+    
+    header nav {
+        font-size: 16px;
+    }
 
-header nav span {
-    margin: 0 10px;
-}
+    #main-right img {
+        width: 250px;
+        height: 250px;
+    }
 
-.dropdown-content {
-    min-width: 140px;
-}
+    #main-left h1 {
+        font-size: 24px;
+    }
 
-.dropdown-content span {
-    font-size: 16px;
-    padding: 10px 12px;
-}
+    #main-left p {
+        font-size: 16px;
+    }
 
-#main-right img {
-    width: 250px;
-    height: 250px;
-}
+    .card {
+        height: 550px;
+    }
 
-#main-left h1 {
-    font-size: 24px;
-}
+    .card-top {
+        font-size: 24px;
+    }
 
-#main-left p {
-    font-size: 16px;
-}
+    .card-desc {
+        font-size: 18px;
+    }
 
-.card {
-    height: 550px;
-}
+    .card-bottom button {
+        width: 120px;
+        height: 45px;
+        font-size: 18px;
+    }
 
-.card-top {
-    font-size: 24px;
-}
-
-.card-desc {
-    font-size: 18px;
-}
-
-.card-bottom button {
-    width: 120px;
-    height: 45px;
-    font-size: 18px;
-}
-
-#footer-right img {
-    width: 35px;
-    height: 35px;
-    margin: 0 10px;
-}
+    #footer-right img {
+        width: 35px;
+        height: 35px;
+        margin: 0 10px;
+    }
 }
 
 @media (max-width: 320px) {
-header nav {
-    font-size: 14px;
-}
+    .burger-menu {
+        width: 30px;
+        height: 25px;
+        
+    }
+    
+    .burger-menu span {
+        height: 3px;
+    }
+    
+    .burger-menu span:nth-child(2) {
+        top: 10px;
+    }
+    
+    .burger-menu span:nth-child(3) {
+        top: 20px;
+    }
+    
+    .burger-menu.active span:nth-child(1),
+    .burger-menu.active span:nth-child(3) {
+        top: 10px;
+    }
+    
+    .nav-links {
+        top: 120px;
+    }
+    
+    .nav-links span {
+        font-size: 16px;
+        padding: 10px 0;
+    }
+    
+    header nav {
+        font-size: 14px;
+    }
 
-#main-right img {
-    width: 200px;
-    height: 200px;
-}
+    #main-right img {
+        width: 200px;
+        height: 200px;
+    }
 
-.card {
-    height: 500px;
-}
+    .card {
+        height: 500px;
+    }
 
-.card-top {
-    font-size: 20px;
-}
+    .card-top {
+        font-size: 20px;
 
-.card-desc {
-    font-size: 16px;
-}
+    }
+
+    .card-desc {
+        font-size: 16px;
+    }
 }
 
 #popup{
@@ -576,6 +750,7 @@ header nav {
     margin-right: 5px;
     margin-top: 5px;
     display: none;
+
     place-items: center;
     color: white;
     font-size: 18px;
@@ -590,6 +765,8 @@ header nav {
     100%{
         transform: translateX(0);
     }
+
+
 }
 
 @keyframes moveRight {
@@ -625,6 +802,7 @@ header nav {
 }
 
 #search{
+
     width: 350px;
     height: 35px;
 }
@@ -635,6 +813,7 @@ header nav {
     height: 35px;
     border-radius: 10px;
     border: none;
+
     font-size: 20px;
     cursor: pointer;
 }
@@ -645,8 +824,10 @@ header nav {
     border-radius: 10px;
     border: none;
     font-size: 20px;
+
     cursor: pointer;
     background-color: var(--yellow);
     color: white;
-}
 
+
+}

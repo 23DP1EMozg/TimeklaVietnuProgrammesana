@@ -1,5 +1,8 @@
 const modeButton = document.getElementById('modeButton')
 const currentTheme = localStorage.getItem('theme')
+const burgerMenu = document.querySelector('.burger-menu');
+const navLinks = document.querySelector('.nav-links');
+const dropdown = document.querySelector('.dropdown');
 
 if(currentTheme === 'dark'){
     document.documentElement.setAttribute('data-theme', 'dark');
@@ -117,7 +120,7 @@ const sort = (e) => {
             }
             return 0;
         })
-        e.target.classList.remove('sort-1')
+        e.target.classList.remove('sort-1   ')
         e.target.classList.toggle('sort-2')
         e.target.setAttribute('sort', "a-z")
         renderCards(arr)
@@ -149,3 +152,29 @@ document.getElementById('sort').addEventListener('click', (e) => sort(e))
 document.getElementById('search').addEventListener('input', (e) => searchForCards(e.target.value))
 
 renderCards(cardsData)
+
+
+burgerMenu.addEventListener('click', function() {
+    this.classList.toggle('active');
+    navLinks.classList.toggle('active');
+});
+
+const dropdownTrigger = document.querySelector('.dropdown-trigger');
+if (dropdownTrigger) {
+    dropdownTrigger.addEventListener('click', function(e) {
+        if (window.innerWidth <= 900) {
+            e.preventDefault();
+            dropdown.classList.toggle('active');
+        }
+    });
+}
+
+document.addEventListener('click', function(e) {
+    if (window.innerWidth <= 900) {
+        if (!e.target.closest('nav') && navLinks.classList.contains('active')) {
+            burgerMenu.classList.remove('active');
+            navLinks.classList.remove('active');
+            dropdown.classList.remove('active');
+        }
+    }
+});
